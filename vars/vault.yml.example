@@ -1,0 +1,5 @@
+---
+# Copier ce fichier en vars/vault.yml, renseigner la vraie valeur,
+# puis le chiffrer : ansible-vault encrypt vars/vault.yml
+# Ne jamais commiter vars/vault.yml en clair (voir .gitignore).
+vault_mariadb_root_password: "CHANGE_ME"
