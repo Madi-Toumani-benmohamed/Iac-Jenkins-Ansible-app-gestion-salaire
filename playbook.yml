@@ -1,6 +1,8 @@
 ---
 - hosts: [web]
+  vars_files:
+    - vars/vault.yml
   roles:
     - roles/apache
     - roles/php
-    - roles/mariadb  
+    - roles/mariadb

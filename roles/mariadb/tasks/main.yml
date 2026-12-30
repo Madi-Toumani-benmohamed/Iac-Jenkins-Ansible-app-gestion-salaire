@@ -10,7 +10,14 @@
      name: mariadb
      state: started
      enabled: yes
-  - name: ajout .my.cnf conf mariadb
+  - name: Génération de /root/.my.cnf depuis Ansible Vault
     copy:
-     src: .my.cnf
+     content: |
+      [client]
+      user=root
+      password={{ vault_mariadb_root_password }}
      dest: /root/.my.cnf
+     owner: root
+     group: root
+     mode: '0600'
+    no_log: true

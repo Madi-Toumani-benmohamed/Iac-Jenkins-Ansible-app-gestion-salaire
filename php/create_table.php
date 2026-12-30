@@ -2,7 +2,7 @@
    
    $dbhost = 'mysql';
    $dbuser = 'root';
-   $dbpass = 'root';
+   $dbpass = getenv('DB_PASSWORD') ?: '';
    $conn = mysql_connect($dbhost, $dbuser, $dbpass);
    
    if(! $conn ) {

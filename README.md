@@ -10,7 +10,7 @@ Le projet est structuré comme suit :
 ├── db-data/            # Contient les données de la base de données
 ├── php/                # Contient le code source PHP de l'application
 ├── roles/              # Dossier Ansible contenant les rôles nécessaires au déploiement
-├── .my.cnf             # Fichier de configuration pour MySQL
+├── vars/               # vault.yml.example (secrets via Ansible Vault)
 ├── Jenkinsfile         # Script Jenkins pour automatiser le pipeline CI/CD
 ├── README.md           # Documentation du projet
 ├── hosts.yml           # Fichier d'inventaire Ansible pour définir les serveurs cibles
@@ -61,3 +61,13 @@ L'application est développée en PHP, et le code se trouve dans le répertoire 
 ## Nettoyage des Ressources
 
 Pour supprimer l'application et nettoyer l'infrastructure, vous pouvez créer un playbook de nettoyage dans Ansible ou détruire les serveurs manuellement.
+
+# Configuration des secrets
+
+Aucun mot de passe ne doit être commité dans ce dépôt.
+
+- **MariaDB (Ansible)** : copier `vars/vault.yml.example` en `vars/vault.yml`, renseigner `vault_mariadb_root_password`, puis chiffrer le fichier avec `ansible-vault encrypt vars/vault.yml`. Le playbook charge `vars/vault.yml` et génère `/root/.my.cnf` sur le serveur (droits `0600`). Lancer le playbook avec `--ask-vault-pass` (ou le credential Vault de Jenkins).
+- **Scripts PHP** : le mot de passe de base de données est lu depuis la variable d'environnement `DB_PASSWORD` (`getenv('DB_PASSWORD')`), à définir dans l'environnement du serveur web (par exemple via `SetEnv` dans une configuration Apache protégée, hors dépôt), jamais en dur dans le code.
+- `.my.cnf`, `vars/vault.yml` et les fichiers `.env*` sont ignorés par Git (voir `.gitignore`).
+
+Les anciens mots de passe présents dans l'historique Git doivent être considérés comme compromis : les changer s'ils sont encore utilisés.
